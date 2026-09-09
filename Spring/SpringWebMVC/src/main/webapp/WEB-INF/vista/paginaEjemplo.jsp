@@ -11,7 +11,16 @@
 	<h1>Primer Ejemplo de MVC con Spring </h1>
 	
 	
-	<a href="muestraFormulario">Ir al Formulario</a>
+	<a href="principal/muestraFormulario">Ir al Formulario</a>
+	
+		<br><br><br>
+	
+	<a href="alumno/muestraFormulario">Ir al Formulario de REGISTRO</a>
+	
+		<br><br><br>
+	
+	 
+	
 
 </body>
 </html>
