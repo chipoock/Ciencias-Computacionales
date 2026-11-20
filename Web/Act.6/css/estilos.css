@@ -1,0 +1,87 @@
+*{
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* SELECTORES POR ID */
+#navegacion{
+    height: 50px;
+
+    background-color: #053739 ;
+    color: azure;
+
+}
+
+#deslizable{
+
+     height: 150px;
+
+    background-color: #0b6e73;
+    color: azure;
+
+
+}
+
+#servicios{
+height: 550px;
+
+    background-color:  #11a5ad ;
+    color: azure;
+
+}
+
+#pie{
+height: 500px;
+
+    background-color: #8beef3;
+    color: azure;
+
+}
+
+
+
+
+
+
+/* SELECTORES POR CLASE */
+/* Las clases se pueden reutilizar*/
+
+.servicioClase{
+
+        width: 400px;
+        height: 300px;
+        background-color: #053739;
+        border-radius: 20px;    
+        display: inline-block;
+        
+}
+
+.servicioClase p{
+    color: chocolate;
+        
+
+}
+
+.servicioClase h4{
+
+    color: rgb(117, 202, 117);
+    line-height: 100px;
+}
+
+
+/*SELECTORES DE ATRIBUTO*/
+[value]{
+    background-color: #10777a;
+}
+
+
+[value="pato"]{
+    background-color: #053739;
+}
+
+.animales [value="ganso"]{
+    background-color: #ff0f0f;
+
+
+}

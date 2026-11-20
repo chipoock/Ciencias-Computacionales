@@ -1,0 +1,18 @@
+div{
+
+background-color: rgb(53, 21, 21);
+font-size: 20px;
+font-family:monospace;
+text-align: center;
+color: rgb(204, 204, 204);
+height:80px;
+border-radius: 20px;
+
+}
+
+h1{
+
+    color: rgb(3, 3, 3);
+    background-color: rgb(34, 90, 90);
+    border: 5px solid black;
+}

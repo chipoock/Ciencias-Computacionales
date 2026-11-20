@@ -1550,6 +1550,7 @@ _NAV_SVG = {
     "Permisos":      "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
     "Ghost Access":  "M12 2a9 9 0 0 0-9 9v7l3-3h1v1l-2 2h1v1l-2 2h12l-2-2h1v-1l-2-2h1v-1l3 3v-7a9 9 0 0 0-9-9zM9 10a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z",
     "Vidas Salvadas":"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z",
+    "Asistente IA":  "M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z",
 }
 
 _NAV = [
@@ -1558,6 +1559,7 @@ _NAV = [
     ("Permisos",      "Permisos",      "Fitts · Jakob"),
     ("Ghost Access",  "Ghost",         "Von Restorff"),
     ("Vidas Salvadas","Stats",         "Miller · Jakob"),
+    ("Asistente IA",  "Asistente IA",  "Jakob · Hick"),
 ]
 
 # SVG lock icon para el logo
@@ -1574,6 +1576,90 @@ def _nav_icon_svg(key: str, size: int = 16) -> str:
         f'flex-shrink:0;display:inline-block">'
         f'<path d="{path}"/></svg>'
     )
+
+
+# ─── Alerta de seguridad al iniciar sesión ─────────────────────────────────────
+def _go_to_dashboard():
+    """Callback: cambia de página (solo se puede modificar 'main_nav' en un callback)."""
+    st.session_state.main_nav = "Panel principal"
+
+
+def _alert_icon_html() -> str:
+    """Ícono animado de alerta (assets/alerta.webp, con fondo transparente) embebido en base64.
+    Si el archivo no existe, la alerta funciona igual, solo que sin ícono."""
+    import base64
+    import os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "alerta.webp")
+    try:
+        with open(path, "rb") as f:
+            data = base64.b64encode(f.read()).decode("ascii")
+    except OSError:
+        return ""
+    return (
+        '<div style="text-align:center;margin:0 0 6px 0">'
+        f'<img src="data:image/webp;base64,{data}" width="96" height="96" '
+        'alt="Alerta de seguridad" style="display:inline-block"></div>'
+    )
+
+
+@st.dialog("Alerta de seguridad", width="medium")
+def _security_alert_dialog(weak: list):
+    """Ventana flotante: avisa de contraseñas inseguras. weak = [(sitio, score), ...]"""
+    n = len(weak)
+    plural = n != 1
+    icon = _alert_icon_html()
+    if icon:
+        st.markdown(icon, unsafe_allow_html=True)
+    st.error(
+        f"Tienes {n} contraseña{'s' if plural else ''} insegura{'s' if plural else ''} "
+        f"en tu vault. Tus cuentas podrían estar en peligro."
+    )
+    st.markdown(
+        "Las contraseñas débiles o fáciles de adivinar son la puerta de entrada más "
+        "común a un ataque: pueden romperse por fuerza bruta o por diccionario, y si "
+        "se filtran en una brecha, un atacante puede acceder a tus cuentas sin que te enteres."
+    )
+    st.markdown("**Cuentas en riesgo:**")
+    shown = weak[:5]
+    st.markdown("\n".join(f"- **{site}** — {score}/100" for site, score in shown))
+    if n > len(shown):
+        st.caption(f"y {n - len(shown)} más.")
+    st.markdown(
+        "**Qué te recomendamos:** cambia estas claves por otras únicas de 12 o más "
+        "caracteres (mayúsculas, minúsculas, números y símbolos). Puedes generar una "
+        "aleatoria al editar la credencial o fortalecer la actual con el Transformador."
+    )
+    c_review, c_later = st.columns(2)
+    with c_review:
+        if st.button("Revisar ahora", type="primary", use_container_width=True,
+                     key="sec_alert_review", on_click=_go_to_dashboard):
+            st.rerun()
+    with c_later:
+        if st.button("Más tarde", use_container_width=True, key="sec_alert_later"):
+            st.rerun()
+
+
+def _maybe_show_security_alert(master_password: str):
+    """Revisa el vault una sola vez por sesión (al iniciar sesión) y avisa si hay claves inseguras."""
+    if st.session_state.get("security_alert_done"):
+        return
+    st.session_state.security_alert_done = True  # no se vuelve a mostrar en esta sesión
+    try:
+        from core.storage import load_credentials
+        from core.health_checker import evaluate
+        df = load_credentials(master_password)
+    except Exception:
+        return
+    weak = []
+    for _, row in df.iterrows():
+        if str(row.get("active", "True")).lower() == "false":
+            continue  # las revocadas ya no son un riesgo
+        result = evaluate(str(row.get("password", "")))
+        if result.level == "insecure":
+            weak.append((str(row.get("site", "—")), result.score))
+    if weak:
+        weak.sort(key=lambda w: w[1])  # las más débiles primero
+        _security_alert_dialog(weak)
 
 
 def show_app():
@@ -1637,6 +1723,8 @@ def show_app():
         if st.button("Cerrar sesión", use_container_width=True, key="btn_logout"):
             st.session_state.master_password = None
             st.session_state.authenticated = False
+            st.session_state.security_alert_done = False
+            st.session_state.pop("ai_messages", None)
             st.rerun()
 
         # ── UX law badge ───────────────────────────────────────────────────────
@@ -1650,6 +1738,9 @@ def show_app():
 
     # ── Enrutamiento ───────────────────────────────────────────────────────────
     mp = st.session_state.master_password
+
+    # Primera pantalla tras iniciar sesión: alerta flotante si hay claves inseguras
+    _maybe_show_security_alert(mp)
 
     if page == "Panel principal":
         from views import dashboard
@@ -1670,6 +1761,10 @@ def show_app():
     elif page == "Vidas Salvadas":
         from views import stats
         stats.render(mp)
+
+    elif page == "Asistente IA":
+        from views import ai_assistant
+        ai_assistant.render(mp)
 
 
 # ─── Entry point ───────────────────────────────────────────────────────────────

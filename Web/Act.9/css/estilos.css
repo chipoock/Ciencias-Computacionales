@@ -1,0 +1,25 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+.caja{
+    height:  auto;
+    background-color: brown;
+    width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    border: 20px dashed;
+
+}
+
+.parrafo{
+    background-color: rgb(42, 140, 165);
+    width: auto;
+    height: auto;
+    font-size: 20px;
+
+    border: 5px solid green;
+    margin: 30px;
+    padding: 20px;
+
+}
