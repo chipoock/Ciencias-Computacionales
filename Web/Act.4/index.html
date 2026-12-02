@@ -1,81 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es"
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FORMULARIOS</title>
+    <title>Tablas</title>
 </head>
 <body>
 
-    <form>
-        <fieldset>
-            <legend>Datos Personales</legend>
+    <table border="1" cellpadding="8"> 
+        <!--NOMBRE DE LA TABLA (TITULO)-->
+        <caption>TABLA DE CLIENTES </caption>
 
-            <label>Nombre </label>
-            <input type="text" name="nombre">
+        <!--ENCABEZADOS DE La TABLA-->
+        <thead>
+            <tr> 
+                <th>No.</th>
+                <th>Nombre</th>
+                    <th>Apellido</th>
+                        <th>Telefono</th>
+          </tr>
+        </thead>
 
-            <label>Correo Electronico </label>
-            <input type="email" name="correo">
+        <!--DATOS DE LA TABLA-->
+        <tbody>
+            <tr>
+                <td>1</td>
+                    <td>Isaac</td>
+                        <td>Rivas</td>
+                            <td>3325468585</td>
+            </tr>
+            
+            <tr>
+                <td>2</td>
+                    <td>Aide</td>
+                        <td>Michel</td>
+                            <td>3356485795</td>
+            </tr>
+        </tbody>
 
-            <label>Contraseña</label>
-            <input type="password" name="password">
+        <!--PIE DE LA TABLA-->
+        <tfoot>
+            <tr>
+                <td colspan="4" style="text-align: center;">
+                    pie de tabla Isaac Rivas
+                </td>
 
-            <input type="submit" value="Enviar">
-        </fieldset>
+            </tr>
 
-    
-    </form>
+        </tfoot>
 
-    <form>
-        
-        <fieldset>
-            <legend>Pokemon</legend>
-
-            <label> torchic</label>
-            <input type="radio" name="pokemon" value="torchic">
-
-            <label> Jigglypuff</label>
-            <input type="radio" name="pokemon" value="Jigglypuff">
-
-
-            <label> Charizard</label>
-            <input type="radio" name="pokemon" value="Charizard">
-
-
-            <fieldset>
-                <legend>Pasatiempos</legend>
-
-                <label>Guitarra</label>
-                <input type="checkbox" name="guitarra" value="Guitarra">
-
-                <label>Videojuegos</label>
-                <input type="checkbox" name="videojuegos" value="videojuegos">
-
-                <label>natacion</label>
-                <input type="checkbox" name="natacion" value="natacion">
-
-            </fieldset>
-
-
-            <fieldset>
-                <legend>Rango de Interes</legend>
-
-
-                <label>Interes en el tema</label>
-                <input type="range" name="rangoInteres">
-
-                <label>Color</label>
-                <input type="color" name="color">
-            </fieldset>
-
-            <input type="submit" value="Enviar">
-
-
-
-        </fieldset>
-
-
-    </form>
-
+    </table>
 </body>
 </html>

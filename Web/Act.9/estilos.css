@@ -1,0 +1,42 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: Helvetica;
+}
+
+caption{
+    font-size: 30px;
+}
+
+table{
+    border-collapse: collapse;
+    border-spacing: 15px;
+    margin: 30px auto;
+}
+
+thead th{
+    border-bottom: 1px solid blue;
+}
+
+th,td{
+    padding: 10px 15px;
+    border-right: 1px solid rgb(113, 113, 255);
+    border-left: 1px solid rgb(113, 113, 255);
+}
+
+tbody tr:last-child td{
+    border-bottom: 1px solid rgb(36, 36, 255);
+}
+
+colgroup col:nth-child(2n+2){
+    background-color: brown;
+}
+
+tbody tr:nth-child(2n+2){
+    background-color: chocolate;
+}
+
+tbody tr:hover{
+    background-color: blue;
+    color: white;
+}

@@ -1,0 +1,129 @@
+.principal{
+    margin: 0%;
+    padding: 0;
+    font-family: monospace;
+    background-color: #ececec;
+
+}
+
+h1,h2,h3,h4,h5,h6{
+    margin: 0;
+    padding: 0;
+
+}
+
+
+.fondoLogo{
+
+    background-color: rgb(243, 243, 243);
+}
+
+.logoInicial{
+    max-width: 1600PX;
+    margin: auto;
+    padding: 20px 0px;
+
+}
+
+.header{
+
+    background: url(../assets/bg-header.jpg);
+
+    height: 50rem;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    color: white;
+    background-size: cover;
+    
+
+}
+
+.headerInfo{
+
+    text-align: center;
+    width: 700px;
+
+}
+
+
+.stricText{
+
+    font-size: 108px;
+}
+
+.lineaSeparador{
+
+    border-bottom: solid rgb(0, 208,255);
+
+}
+.pHeader{
+
+    font-size: 18px;
+
+    
+    
+}
+.botonAccion{
+
+    background-color: transparent;
+    border-radius: 2px;
+    border: 1px solid rgb(0, 208,255);
+    padding: 14px 25px;
+    color: white;
+
+}
+.headerMarg{
+
+    margin-bottom: 70px;
+}
+
+.disenoSimple{
+   
+    padding: 80px;
+
+
+
+}
+
+.contenedorSimple{
+    text-align: center;
+    margin: auto;
+    width: 1100px;
+}
+
+h5{
+
+    font-size: 40px;
+    color: #3b3b3b;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+.pServicio{
+    color: #8e8e8e;
+}
+
+.contenedorServicios{
+
+    width: 1100px;
+    padding: 100px;
+    display: flex;
+    margin: auto;
+    
+}
+
+.cajaServicio{
+
+    text-align: center;
+    margin: auto;
+    width: 33.333%;
+    padding: 0 20px;
+
+}
+.cajaServicio h6{
+    margin-top: 15px;
+    font-size: 16px;
+
+
+    
+}
+

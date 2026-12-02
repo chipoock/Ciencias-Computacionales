@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAVASCRIPT</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div>
+        <label>Datos Usuario</label>
+        <input disabled type="text" name="username" id="username" >
+    </div>
+    <div>
+        <button onclick="desactivarBtn()" id="botonDes" ></button>
+        <label id="act">Activo</label>
+        <button onclick="activarBtn()" id="botonAct" hidden>Activar</button>
+    </div>
+    <div style="display: flex;">
+        <h1 onclick="escribirDatosConEvento(this)" id="Mih1" style="background-color: aqua;"   >CLICK</h1>
+    </div>
+</body>
+<script src="script.js" ></script>
+</html>

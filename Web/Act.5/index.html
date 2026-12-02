@@ -3,60 +3,151 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CSS BASICO</title>
-        
-     <style>
-        h3{
-    text-align: center;
-    background-color: rgb(94, 99, 97);
-
-        }
-
-        p{
-
-            font-size: 20px;
-            background-color: rgb(10, 19, 27);
-            color: azure;
-            padding: 200px;
-            font-family:monospace;
-        }
-
-
-    </style>
-        
-
-        <link rel="stylesheet" href="css/estilos.css">
-
+    <title>FORMULARIOS</title>
 </head>
-
-
 <body>
 
-    <h1 style="color: #15b988; background: rgb(0, 0, 0) ; text-align: center; padding: 10px ;"> CSS con Estilos en linea</h1>
-    <h3>CSS CON ESTILOS INTERNOS
+    <form>
+        <fieldset>
+            <legend>Datos Personales</legend>
 
-        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ipsam quam et dignissimos perferendis excepturi ullam natus expedita laborum! Ad blanditiis amet eaque dolor libero repellendus, suscipit quisquam, cumque dolorum aut cum possimus magni ex pariatur et neque enim nisi mollitia fugit. Veritatis aperiam neque soluta. Dolorum doloremque asperiores deserunt nobis.
-        </p>
+            <label>Nombre </label>
+            <input type="text" name="nombre">
+            <br>
 
-    </h3>
-    <!-- <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Laborum sunt voluptatem ullam dolor doloremque quibusdam ut ducimus consectetur magni dolorem!</p> -->
+            <label>Correo Electronico </label>
+            <input type="email" name="correo">
+            <br>
 
-    <div>
-            <h2>CCS Con Estilos Externos </h2>
+            <label>Contraseña</label>
+            <input type="password" name="password">
+<br>
 
-
-    </div>
-
-    <h1>Hola mundo</h1>
-
-    <input type="text" name="nombre">
-
-
-
-
-
-
+            <input type="submit" value="Enviar">
+        </fieldset>
 
     
+    </form>
+
+    <form>
+        
+        <fieldset>
+            <legend>Pokemon</legend>
+
+            <label> torchic</label>
+            <input type="radio" name="pokemon" value="torchic">
+
+            <label> Jigglypuff</label>
+            <input type="radio" name="pokemon" value="Jigglypuff">
+
+
+            <label> Charizard</label>
+            <input type="radio" name="pokemon" value="Charizard">
+
+
+            <fieldset>
+                <legend>Pasatiempos</legend>
+
+                <label>Guitarra</label>
+                <input type="checkbox" name="guitarra" value="Guitarra">
+
+                <label>Videojuegos</label>
+                <input type="checkbox" name="videojuegos" value="videojuegos">
+
+                <label>natacion</label>
+                <input type="checkbox" name="natacion" value="natacion">
+
+            </fieldset>
+
+
+            <fieldset>
+                <legend>Rango de Interes</legend>
+
+
+                <label>Interes en el tema</label>
+                <input type="range" name="rangoInteres">
+
+                <label>Color</label>
+                <input type="color" name="color">
+            </fieldset>
+
+            <input type="submit" value="Enviar">
+            <input type="reset" value="Borrar">
+
+        </fieldset>
+    </form>
+
+<form>
+
+<fieldset>
+    <legend>Seleccionable Animales</legend>
+
+    <select name="animales">
+        <option value="1"> Gato </option>
+        <option value="2"> Perro </option>
+        <option value="3"> Pato </option>
+        <option value="4"> Conejo </option>
+
+
+    </select>
+
+   
+</fieldset>
+<fieldset>
+    <legend>Lenguajes de programación</legend>
+<select name="lenguaje">
+    <option value="">Selecciona un lenguaje</option>
+    <optgroup label="Lenguajes Frontend">
+        <option value="html">HTML</option>
+        <option value="javaScript">javaScript</option>
+        <option value="css">Css</option>
+    
+    </optgroup>
+
+    <optgroup label="Lenguajes Backend">
+        <option value="java">Java</option>
+        <option value="springBot">SpringBot</option>
+        <option value="php">PHP</option>
+
+    </optgroup>
+</select>
+
+</fieldset>
+
+    <fieldset>
+        <legend>Otros</legend>
+
+        <label>BUSCA UNA CIUDAD EN JALISCO</label>
+        <br>
+        <input type="search" name="ciudad" list="ciudadedes">
+        <datalist id="ciudadedes">
+
+            <option value="guadalajara">guadalajara</option>
+            <option value="Zapopan">Zapopan</option>
+            <option value="Tonala">Tonala</option>
+            <option value="El Salto">El Salto</option>
+            <option value="Tlaquepaque">Tlaquepaque</option>
+
+        </datalist>
+        <br> <br>
+        <label>Hola Mundo</label> 
+        <br>
+    <progress value="52" max="100"></progress>
+    <br>
+    <progress max="100"></progress>
+    <br>
+        <textarea name="opinion" maxlength="300" cols="20" rows="10"> Hola Mundo</textarea>
+        <br>
+        <label>Ingresa tu Nombre: </label>
+        <input type="text" name="nombrePlaceHolder" placeholder="Isaac Rivas">
+        <br>
+       <label>Ingresa tu Correo Electronico: </label>
+       <input type="text" name="nombrePlaceHolder" placeholder="Ejemplo@gmail.com" required>
+
+    </fieldset>
+    <input type="submit" value="Enviar">
+
+</form>
+
 </body>
 </html>
